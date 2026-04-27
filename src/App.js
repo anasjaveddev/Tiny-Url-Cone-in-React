@@ -34,12 +34,12 @@ function App() {
 
     localStorage.setItem(shortCode, longUrl);
     const newShortUrl = `${window.location.origin}/?${shortCode}`;
-    setResultMsg(`Short URL: <a href="${newShortUrl}" target="_blank">${newShortUrl}</a>`);
+    setResultMsg(newShortUrl);
   };
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const code = params.toString();
+    const code = window.location.search.slice(1);
     if (code) {
       const originalUrl = localStorage.getItem(code);
       if (originalUrl) window.location.href = originalUrl;
@@ -96,7 +96,11 @@ function App() {
                   </div>
                   <button type="submit" className="shorten-btn">Shorten Link</button>
                 </form>
-                <p id="result" dangerouslySetInnerHTML={{ __html: resultMsg }}></p>
+                {resultMsg && (
+  <p id="result">
+    Short URL: <a href={resultMsg} target="_blank" rel="noreferrer">{resultMsg}</a>
+  </p>
+)}
                 <p className="terms">By clicking Shorten Link, you agree with our <a href="#">Terms of Service</a>, <a href="#">Privacy Policy</a>, and <a href="#">Use of Cookies</a>.</p>
               </div>
             </div>
